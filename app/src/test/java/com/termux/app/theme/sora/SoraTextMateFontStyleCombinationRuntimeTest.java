@@ -92,7 +92,7 @@ public class SoraTextMateFontStyleCombinationRuntimeTest {
             Span bold = firstSpan(language, "if", "bold keyword");
             assertTrue("Bold flag must reach the Sora span", TextStyle.isBold(bold.getStyle()));
             assertFalse("Bold-only token must not become italic",
-                TextStyle.isItalic(bold.getStyle()));
+                TextStyle.isItalics(bold.getStyle()));
             assertFalse("Bold-only token must not become strikethrough",
                 TextStyle.isStrikeThrough(bold.getStyle()));
             assertEquals("Bold token foreground must remain theme-controlled",
@@ -100,7 +100,7 @@ public class SoraTextMateFontStyleCombinationRuntimeTest {
 
             Span italic = firstSpan(language, "\"yummy\"", "italic string");
             assertTrue("Italic flag must reach the Sora span",
-                TextStyle.isItalic(italic.getStyle()));
+                TextStyle.isItalics(italic.getStyle()));
             assertFalse("Italic-only token must not become bold",
                 TextStyle.isBold(italic.getStyle()));
             assertFalse("Italic-only token must not become strikethrough",
@@ -114,7 +114,7 @@ public class SoraTextMateFontStyleCombinationRuntimeTest {
             assertFalse("Underline-only token must not become bold",
                 TextStyle.isBold(underline.getStyle()));
             assertFalse("Underline-only token must not become italic",
-                TextStyle.isItalic(underline.getStyle()));
+                TextStyle.isItalics(underline.getStyle()));
             assertFalse("Underline-only token must not become strikethrough",
                 TextStyle.isStrikeThrough(underline.getStyle()));
 
@@ -124,11 +124,11 @@ public class SoraTextMateFontStyleCombinationRuntimeTest {
             assertFalse("Strikethrough-only token must not become bold",
                 TextStyle.isBold(strike.getStyle()));
             assertFalse("Strikethrough-only token must not become italic",
-                TextStyle.isItalic(strike.getStyle()));
+                TextStyle.isItalics(strike.getStyle()));
 
             Span combined = firstSpan(language, "42", "combined font styles number");
             assertTrue("Combined style must preserve bold", TextStyle.isBold(combined.getStyle()));
-            assertTrue("Combined style must preserve italic", TextStyle.isItalic(combined.getStyle()));
+            assertTrue("Combined style must preserve italic", TextStyle.isItalics(combined.getStyle()));
             assertTrue("Combined style must preserve strikethrough",
                 TextStyle.isStrikeThrough(combined.getStyle()));
             assertTrue("Combined style must preserve underline extension",
@@ -138,7 +138,7 @@ public class SoraTextMateFontStyleCombinationRuntimeTest {
 
             Span unmatched = firstSpan(language, "instanceof", "unmatched sibling keyword");
             assertFalse("Unmatched token must not inherit bold", TextStyle.isBold(unmatched.getStyle()));
-            assertFalse("Unmatched token must not inherit italic", TextStyle.isItalic(unmatched.getStyle()));
+            assertFalse("Unmatched token must not inherit italic", TextStyle.isItalics(unmatched.getStyle()));
             assertFalse("Unmatched token must not inherit strikethrough",
                 TextStyle.isStrikeThrough(unmatched.getStyle()));
             assertSame("Applying syntax styles must preserve the editor color scheme identity",
@@ -152,7 +152,7 @@ public class SoraTextMateFontStyleCombinationRuntimeTest {
             assertFalse("Base keyword must not retain imported bold",
                 TextStyle.isBold(restoredKeyword.getStyle()));
             assertFalse("Base string must not retain imported italic",
-                TextStyle.isItalic(restoredString.getStyle()));
+                TextStyle.isItalics(restoredString.getStyle()));
             assertFalse("Base number must not retain imported strikethrough",
                 TextStyle.isStrikeThrough(restoredNumber.getStyle()));
             assertSame("Base restoration must preserve color scheme identity",
