@@ -39,6 +39,7 @@ import io.github.rosemoe.sora.widget.CodeEditor;
 import io.github.rosemoe.sora.widget.schemes.EditorColorScheme;
 import io.github.rosemoe.sora.langs.textmate.TextMateColorScheme;
 import io.github.rosemoe.sora.langs.textmate.TextMateLanguage;
+import io.github.rosemoe.sora.langs.textmate.YummyTextMateAnalyzerSupport;
 import io.github.rosemoe.sora.langs.textmate.registry.FileProviderRegistry;
 import io.github.rosemoe.sora.langs.textmate.registry.GrammarRegistry;
 import io.github.rosemoe.sora.langs.textmate.registry.ThemeRegistry;
@@ -1394,6 +1395,7 @@ public class EditorController {
         if (!mTextMateReady) return;
         try {
             TextMateLanguage language = TextMateLanguage.create(info.scopeName, true);
+            YummyTextMateAnalyzerSupport.install(language);
             language.setTabSize(mEditor.getTabWidth());
             language.useTab(false);
             mEditor.setEditorLanguage(language);
@@ -1409,6 +1411,7 @@ public class EditorController {
             // sehingga dokumen tak dikenal tidak mewarisi syntax dokumen sebelumnya.
             try {
                 TextMateLanguage fallback = TextMateLanguage.create("text.plain", true);
+                YummyTextMateAnalyzerSupport.install(fallback);
                 fallback.setTabSize(mEditor.getTabWidth());
                 fallback.useTab(false);
                 mEditor.setEditorLanguage(fallback);

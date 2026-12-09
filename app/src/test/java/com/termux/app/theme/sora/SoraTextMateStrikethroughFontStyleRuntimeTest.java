@@ -23,6 +23,7 @@ import io.github.rosemoe.sora.lang.styling.Span;
 import io.github.rosemoe.sora.lang.styling.TextStyle;
 import io.github.rosemoe.sora.langs.textmate.TextMateColorScheme;
 import io.github.rosemoe.sora.langs.textmate.TextMateLanguage;
+import io.github.rosemoe.sora.langs.textmate.YummyTextMateAnalyzerSupport;
 import io.github.rosemoe.sora.langs.textmate.registry.FileProviderRegistry;
 import io.github.rosemoe.sora.langs.textmate.registry.GrammarRegistry;
 import io.github.rosemoe.sora.langs.textmate.registry.ThemeRegistry;
@@ -65,6 +66,7 @@ public class SoraTextMateStrikethroughFontStyleRuntimeTest {
         TextMateColorScheme colorScheme = TextMateColorScheme.create(registry);
         editor.setColorScheme(colorScheme);
         TextMateLanguage language = TextMateLanguage.create("source.java", true);
+        YummyTextMateAnalyzerSupport.install(language);
         editor.setText("if\n\"yummy\"\n// line comment\n/* block comment */\n42\ninstanceof");
         editor.setEditorLanguage(language);
 
