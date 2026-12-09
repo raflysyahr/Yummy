@@ -233,41 +233,79 @@ jobs:
 
       - name: Run all test
         run: ./gradlew :app:testDebugUnitTest
-      
-      - name: Show Sora Color Coverage Failure
-        if: failure()
-        run: |
-          REPORT="app/build/test-results/testDebugUnitTest/TEST-com.termux.app.theme.sora.SoraTextMateUnderlineWithoutForegroundRuntimeTest.xml"
 
-          if [ -f "$REPORT" ]; then
-            echo "===== SORA COLOR COVERAGE FAILURE ====="
-            cat "$REPORT"
-          else
-            echo "Test XML report not found."
-            find app/build/test-results/testDebugUnitTest -type f -name '*SoraEditorColorFieldCoverageTest*' -print
+      # Permanen: tampilkan semua test gagal tanpa mengikat workflow ke nama test tertentu.
+      - name: Print All Unit Test Failures
+        if: always()
+        shell: bash
+        run: |
+          set -uo pipefail
+
+          RESULTS="app/build/test-results/testDebugUnitTest"
+          if [ ! -d "$RESULTS" ]; then
+            echo "Direktori hasil unit test tidak ditemukan: $RESULTS"
+            exit 0
           fi
 
+          echo "===== RINGKASAN SEMUA TEST GAGAL ====="
+          python3 - <<'PY'
+          import glob
+          import xml.etree.ElementTree as ET
 
+          files = sorted(glob.glob("app/build/test-results/testDebugUnitTest/TEST-*.xml"))
+          failed = 0
+          total = 0
 
+          for path in files:
+              try:
+                  root = ET.parse(path).getroot()
+              except (ET.ParseError, OSError) as error:
+                  print(f"\n[XML TIDAK DAPAT DIBACA] {path}: {error}")
+                  continue
 
+              cases = root.findall(".//testcase")
+              total += len(cases)
+              for case in cases:
+                  problem = case.find("failure")
+                  if problem is None:
+                      problem = case.find("error")
+                  if problem is None:
+                      continue
 
+                  failed += 1
+                  classname = case.attrib.get("classname", "")
+                  name = case.attrib.get("name", "")
+                  message = problem.attrib.get("message", "")
+                  detail = (problem.text or "").strip()
 
+                  print(f"\n--- GAGAL #{failed}: {classname}.{name} ---")
+                  if message:
+                      print(f"Pesan: {message}")
+                  if detail:
+                      print(detail)
 
+              for case in root.findall(".//testcase"):
+                  if case.find("skipped") is not None:
+                      print(f"\n[SKIPPED] {case.attrib.get('classname', '')}.{case.attrib.get('name', '')}")
 
+          print(f"\nTOTAL: {total} test | GAGAL: {failed}")
+          if not files:
+              print("Tidak ada file TEST-*.xml yang dihasilkan.")
+          PY
 
+          echo "===== DAFTAR FILE REPORT ====="
+          find "$RESULTS" -maxdepth 1 -type f -print | sort || true
 
-
-
-
-
-
-      - name: Upload Unit Test Report
+      - name: Upload Complete Unit Test Reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: yummy-unit-test-report
-          path: app/build/reports/tests/testDebugUnitTest/
+          name: yummy-unit-test-reports
+          path: |
+            app/build/test-results/testDebugUnitTest/
+            app/build/reports/tests/testDebugUnitTest/
           if-no-files-found: warn
+          retention-days: 14
 
       - name: Build Debug APK
         run: ./gradlew assembleDebug
