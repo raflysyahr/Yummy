@@ -44,8 +44,8 @@ public class VSCodeVsixImporterArchiveSecurityRuntimeTest {
         File cache = Files.createTempDirectory("yummy-vsix-slip-").toFile();
         try {
             byte[] archive = zip(
-                entry("extension/package.json", packageJson("themes/dark.json")),
-                entry("extension/themes/dark.json", themeJson()),
+                entry("extension/package.json", bytes(packageJson("themes/dark.json"))),
+                entry("extension/themes/dark.json", bytes(themeJson())),
                 entry("extension/../../escape.txt", bytes("outside"))
             );
             expectRejected(archive, cache);
@@ -61,7 +61,7 @@ public class VSCodeVsixImporterArchiveSecurityRuntimeTest {
         File cache = Files.createTempDirectory("yummy-vsix-theme-path-").toFile();
         try {
             byte[] archive = zip(
-                entry("extension/package.json", packageJson("../../outside.json")),
+                entry("extension/package.json", bytes(packageJson("../../outside.json"))),
                 entry("extension/outside.json", bytes(themeJson()))
             );
             expectRejected(archive, cache);
@@ -77,7 +77,7 @@ public class VSCodeVsixImporterArchiveSecurityRuntimeTest {
         try {
             byte[] invalidUtf8 = new byte[] {(byte) 0xC3, (byte) 0x28};
             byte[] archive = zip(
-                entry("extension/package.json", packageJson("themes/dark.json")),
+                entry("extension/package.json", bytes(packageJson("themes/dark.json"))),
                 entry("extension/themes/dark.json", invalidUtf8)
             );
             expectRejected(archive, cache);
@@ -92,7 +92,7 @@ public class VSCodeVsixImporterArchiveSecurityRuntimeTest {
         File cache = Files.createTempDirectory("yummy-vsix-missing-").toFile();
         try {
             byte[] archive = zip(
-                entry("extension/package.json", packageJson("themes/missing.json"))
+                entry("extension/package.json", bytes(packageJson("themes/missing.json")))
             );
             expectRejected(archive, cache);
             assertEmpty(cache);
@@ -129,7 +129,7 @@ public class VSCodeVsixImporterArchiveSecurityRuntimeTest {
 
     private static byte[] validVsix() throws Exception {
         return zip(
-            entry("extension/package.json", packageJson("themes/dark.json")),
+            entry("extension/package.json", bytes(packageJson("themes/dark.json"))),
             entry("extension/themes/dark.json", bytes(themeJson())),
             entry("extension/unselected/payload.txt", bytes("must not be extracted")),
             entry("outside/README.txt", bytes("outside extension root"))
