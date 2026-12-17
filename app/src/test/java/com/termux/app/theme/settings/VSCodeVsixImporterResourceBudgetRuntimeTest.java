@@ -89,7 +89,7 @@ public class VSCodeVsixImporterResourceBudgetRuntimeTest {
 
             // One shared fixture array keeps test memory bounded while ZIP repeats the same
             // valid, sub-2-MiB JSON document across enough required entries to exceed 32 MiB.
-            byte[] largeTheme = bytes(themeJson() + repeat(' ', 1_950_000));
+            byte[] largeTheme = bytes(themeJson() + repeat(' ', 1_990_000));
             ZipPart[] entries = new ZipPart[paths.size() + 1];
             entries[0] = entry("extension/package.json", bytes(packageJson(paths, "")));
             for (int i = 0; i < paths.size(); i++) {
